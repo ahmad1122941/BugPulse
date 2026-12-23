@@ -1,6 +1,6 @@
-# BugPulse — Full-Stack Bug Tracker (Lab 15)
+﻿# BugPulse â€” Full-Stack Bug Tracker (Lab 15)
 
-![CI Pipeline](https://github.com/<YOUR_USERNAME>/lab15-bugtracker/actions/workflows/ci.yml/badge.svg)
+![CI Pipeline](https://github.com/ahmad1122941/BugPulse/actions/workflows/ci.yml/badge.svg)
 
 A full-stack Bug Tracking application built with **Node.js + Express** (REST API) and **React + Vite + React Router** (Frontend), complete with automated tests, Agile sprint documentation, and a GitHub Actions CI/CD pipeline.
 
@@ -82,4 +82,24 @@ npm run dev     # Starts Vite dev server at http://localhost:5173
    **Continuous Integration (CI)** automatically builds and tests every code change; **Continuous Delivery (CD)** ensures the tested build is always packaged and ready for manual release; **Continuous Deployment** automatically releases every passing build to production without manual approval. Our workflow implements **Continuous Integration + Continuous Delivery** by running tests/linting on PRs and packaging/verifying the `dist/` artifact on `main`.
 
 8. **Why use `npm ci` instead of `npm install` in a pipeline?**
-   `npm ci` performs a clean installation strictly from `package-lock.json` without modifying lockfiles, removes any pre-existing `node_modules` first, and fails immediately if `package.json` and `package-lock.json` are out of sync—guaranteeing deterministic, reproducible CI builds.
+   `npm ci` performs a clean installation strictly from `package-lock.json` without modifying lockfiles, removes any pre-existing `node_modules` first, and fails immediately if `package.json` and `package-lock.json` are out of syncâ€”guaranteeing deterministic, reproducible CI builds.
+
+
+## Project Workflow
+
+1. Create a feature branch for each change.
+2. Implement the required feature or bug fix.
+3. Run backend tests using 
+pm test.
+4. Run frontend checks using 
+pm run lint and 
+pm run build.
+5. Submit a Pull Request for review.
+6. Merge changes into the main branch after CI checks pass.
+
+## Quality Checks
+
+- Backend: 8 automated API tests.
+- Frontend: ESLint and production build.
+- CI: GitHub Actions with Node.js 20 and 22.
+- Security: Environment files and dependencies are excluded through .gitignore.
