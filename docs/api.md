@@ -46,3 +46,50 @@ curl -X PATCH "http://localhost:5000/api/bugs/1" \
 ```bash
 curl -X DELETE "http://localhost:5000/api/bugs/1"
 ```
+
+## Response Examples
+
+### Successful Health Check
+GET /api/health
+
+HTTP 200
+\\\json
+{
+  "status": "ok"
+}
+\\\
+
+### Bug Not Found
+GET /api/bugs/9999
+
+HTTP 404
+\\\json
+{
+  "message": "Bug not found"
+}
+\\\
+
+### Validation Error
+POST /api/bugs
+
+HTTP 400
+
+The API returns a JSON error response containing a message and field-level validation errors.
+
+## HTTP Status Codes
+
+| Status | Meaning |
+|---|---|
+| 200 | Request successful |
+| 201 | Resource created |
+| 204 | Resource deleted successfully |
+| 400 | Invalid request data |
+| 404 | Resource or route not found |
+
+## Filtering
+
+The bug listing endpoint supports query parameters:
+
+- status: Filter by bug status.
+- severity: Filter by severity.
+- q: Search bug titles.
